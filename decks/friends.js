@@ -1,13 +1,25 @@
 (window.DECKS ??= {}).friends = { name: "friends", cards: [
-  { topic: "smoke", en: "clope", fr: "Pfff… il me faut une clope", say: "pff, eel muh foh ewn klop", note: "<b>Ugh… I need a cigarette</b><br><br>Faut que j'en grille une<br><b>Gotta smoke one</b>" },
-  { topic: "smoke", en: "feu", fr: "T'as du feu ?", say: "tah dew fuh", note: "<b>Got a light?</b><br><br>J'ai pas d'feu<br><b>I don't have a light</b><br><br>C'est le feu<br><b>That's fire</b>" },
-  { topic: "smoke", en: "allumer", fr: "J'allume ma clope", say: "zhah-lewm mah klop", note: "<b>I'm lighting my cigarette</b><br><br>Allume la télé<br><b>Turn on the TV</b>" },
-  { topic: "smoke", en: "arriver à", fr: "J'arrive pas à l'allumer", say: "zhah-reev pah ah lah-lew-may", note: "<b>I can't get it to light</b><br><br>J'arrive à l'allumer<br><b>I manage to light it</b><br><br>J'peux pas<br><b>I can't</b> (the simple version)" },
+  { topic: "smoke", en: "clope", fr: "Pfff… il me faut une clope", say: "pff, eel muh foh ewn klop", note: "<b>Ugh… I need a cigarette</b>", more: [
+    { fr: "Faut que j'en grille une", say: "foh kuh zhahn greey ewn", en: "Gotta smoke one" },
+  ] },
+  { topic: "smoke", en: "feu", fr: "T'as du feu ?", say: "tah dew fuh", note: "<b>Got a light?</b>", more: [
+    { fr: "J'ai pas d'feu", say: "zhay pah dfuh", en: "I don't have a light" },
+    { fr: "C'est le feu", say: "say luh fuh", en: "That's fire" },
+  ] },
+  { topic: "smoke", en: "allumer", fr: "J'allume ma clope", say: "zhah-lewm mah klop", note: "<b>I'm lighting my cigarette</b>", more: [
+    { fr: "Allume la télé", say: "ah-lewm lah tay-lay", en: "Turn on the TV" },
+  ] },
+  { topic: "smoke", en: "arriver à", fr: "J'arrive pas à l'allumer", say: "zhah-reev pah ah lah-lew-may", note: "<b>I can't get it to light</b>", more: [
+    { fr: "J'arrive à l'allumer", say: "zhah-reev ah lah-lew-may", en: "I manage to light it" },
+    { fr: "J'peux pas", say: "shpuh pah", en: "I can't (the simple version)" },
+  ] },
   { topic: "smoke", en: "tellement", fr: "J'arrive pas à allumer ma clope tellement ça souffle", say: "zhah-reev pah ah ah-lew-may mah klop tel-mahn sah soofl", note: "<b>I can't light my cigarette, it's so windy</b>" },
   { topic: "smoke", en: "tellement (telling the story later)", fr: "J'arrivais pas à allumer ma clope tellement ça soufflait", say: "zhah-ree-vay pah ah ah-lew-may mah klop tel-mahn sah soo-flay", note: "<b>I couldn't light my cigarette, it was so windy</b>" },
   { topic: "smoke", en: "de ouf", fr: "Ça souffle de ouf", say: "sah soofl duh oof", note: "<b>It's crazy windy</b>" },
+  { topic: "talking", en: "What's up? / Chilling", fr: "Ça dit quoi ?", say: "sah dee kwah", note: "<b>What's up?</b>", more: [
+    { fr: "Tranquille", say: "trahn-keel", en: "Chilling, all good" },
+  ] },
   { topic: "talking", en: "What's new?", fr: "Quoi de neuf ?", say: "kwah duh nuhf" },
-  { topic: "talking", en: "What's up? / Chilling", fr: "Ça dit quoi ?", say: "sah dee kwah", note: "<b>What's up?</b>", more: [{ fr: "Tranquille", say: "trahn-keel", en: "Chilling, all good" }] },
   { topic: "talking", en: "What are you doing?", fr: "Tu fais quoi ?", say: "tew feh kwah" },
   { topic: "talking", en: "Wait, what?", fr: "Attends, quoi ?", say: "ah-tahn, kwah" },
   { topic: "talking", en: "No way!", fr: "C'est pas vrai !", say: "say pah vray" },
