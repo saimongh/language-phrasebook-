@@ -8,4 +8,8 @@
   { topic: "law", en: "Where's the evidence?", fr: "Où sont les preuves ?", say: "oo sohn lay pruhv" },
   { topic: "building", en: "I have an idea", fr: "J'ai une idée", say: "zhay ewn ee-day" },
   { topic: "building", en: "It's not working", fr: "Ça marche pas", say: "sah marsh pah", note: "Literally \"it doesn't walk\"." },
+  { topic: "fat", en: "gras", fr: "C'est trop gras", say: "say troh grah", note: "<b>It's too greasy</b><br><br>J'aime pas le gras<br><b>I don't like the fat (on meat)</b>" },
+  { topic: "fat", en: "graisse", fr: "Y a de la graisse sur la poêle", say: "yah duh lah gress sewr lah pwahl", note: "<b>There's grease on the pan</b>" },
+  { topic: "fat", en: "matières grasses", fr: "Y a combien de matières grasses ?", say: "yah kohn-byan duh mah-tyair grahss", note: "<b>How much fat is in it?</b><br>It's the wording on food labels." },
+  { topic: "fat", en: "gros / grosse", fr: "Il est gros, ce chat", say: "eel ay groh, suh shah", note: "<b>That cat is fat</b><br><br>Elle est grosse<br><b>She's fat</b> (you hear the s here)" },
 ]};
