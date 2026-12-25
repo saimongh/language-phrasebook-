@@ -20,11 +20,14 @@
     -webkit-font-smoothing: antialiased;
   }
   .wrap { width: 100%; max-width: 680px; margin: 0 auto; }
+  .left { min-width: 0; }
   button { font: inherit; cursor: pointer; }
 
-  header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; }
+  header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
   h1 { font-family: var(--serif); font-weight: 400; font-size: 22px; margin: 0; }
   h1 span, .count { color: var(--muted); }
+  .right { display: flex; align-items: center; gap: 12px; }
+  #open { min-height: 36px; padding: 0 12px; }
   .count { font-size: 13px; font-variant-numeric: tabular-nums; }
 
   #find {
@@ -82,13 +85,34 @@
   .tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; margin-top: 12px; }
   .link { background: none; border: 0; padding: 8px 0; font-size: 12.5px; color: var(--muted); }
   .link.on { color: var(--accent); }
+
+  /* card list: slides in from the right on phones, sits beside the card on wide screens */
+  #list {
+    position: fixed; z-index: 2; top: 0; right: 0; bottom: 0; width: min(82vw, 320px);
+    padding: 20px 12px calc(20px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain;
+    background: var(--card); border-left: 1px solid var(--line);
+    transform: translateX(100%); visibility: hidden; transition: transform .28s ease, visibility .28s;
+  }
+  .listing #list { transform: none; visibility: visible; }
+  #shade { position: fixed; z-index: 1; inset: 0; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .28s; }
+  .listing #shade { opacity: 1; pointer-events: auto; }
+  .group { padding: 14px 10px 6px; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+  .item { display: block; width: 100%; padding: 11px 10px; text-align: left; font-family: var(--serif); font-size: 16.5px; line-height: 1.35; color: var(--soft); background: none; border: 0; border-radius: 8px; }
+  .item.got { color: var(--faint); }
+  .item.on { color: var(--text); background: var(--line); }
+  @media (min-width: 900px) {
+    .wrap { max-width: 1020px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 28px; align-items: start; }
+    #open, #shade { display: none; }
+    #list { position: sticky; top: 24px; width: auto; max-height: calc(100vh - 48px); padding: 8px; border: 1px solid var(--line); border-radius: 16px; transform: none; visibility: visible; }
+  }
   [hidden] { display: none !important; }
-  @media (prefers-reduced-motion: reduce) { .inner { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .inner, #list, #shade { transition: none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><h1 id="title">French</h1><div class="count" id="count"></div></header>
+  <div class="left">
+  <header><h1 id="title">French</h1><div class="right"><div class="count" id="count"></div><button class="btn" id="open">List</button></div></header>
   <input id="find" type="search" placeholder="Find a phrase" aria-label="Find a phrase" autocomplete="off">
   <div id="results" hidden></div>
   <main id="main">
@@ -108,6 +132,9 @@
       <button class="link" id="review">Review got it</button>
     </div>
   </main>
+  </div>
+  <div id="shade"></div>
+  <aside id="list" aria-label="Cards in this category"></aside>
 </div>
 
 <script>
@@ -162,8 +189,31 @@
     $("tabs").children[i].scrollIntoView({ inline: "center", block: "nearest" });
   }
 
+  // every card in the category (or the chosen topic), showing only the front so it doesn't give away the answer
+  function renderList(now) {
+    let last = "";
+    $("list").innerHTML = cards().map((c, i) => {
+      if (topic !== "All" && c.topic !== topic) return "";
+      const head = c.topic && c.topic !== last ? `<div class="group">${last = c.topic}</div>` : "";
+      return `${head}<button class="item${c === now ? " on" : ""}${known.has(c.fr) ? " got" : ""}" data-c="${i}">${swapped ? c.fr : c.en}</button>`;
+    }).join("");
+    showCurrent();
+  }
+  function showCurrent() {
+    const box = $("list"), el = box.querySelector(".on"); if (!el) return;
+    const b = box.getBoundingClientRect(), e = el.getBoundingClientRect();
+    if (e.top < b.top || e.bottom > b.bottom) box.scrollTop += e.top - b.top - b.height / 2;
+  }
+  function openList(on) { document.body.classList.toggle("listing", on); }
+  function jump(c) {
+    reviewing = known.has(c.fr);   // cards marked "Got it" open in review
+    pos = pile().indexOf(c); flipped = false;
+    $("find").value = ""; openList(false); search();
+  }
+
   function render() {
     const d = pile(), c = d[pos];
+    renderList(c);
     $("title").innerHTML = `${decks[di].name} <span>· ${reviewing ? "review" : "french"}</span>`;
     $("tabs").innerHTML = decks.map((k, i) => `<button class="tab${i === di ? " on" : ""}" data-i="${i}">${k.name}</button>`).join("");
     const topics = [...new Set(cards().map(k => k.topic).filter(Boolean))];
@@ -225,7 +275,11 @@
     $("shuffle").onclick = () => { shuffled = !shuffled; sort(); render(); };
     $("review").onclick = () => { reviewing = !reviewing; pos = 0; flipped = false; render(); };
     $("find").oninput = search;
+    $("open").onclick = () => openList(true);
+    $("shade").onclick = () => openList(false);
+    $("list").onclick = e => { const b = e.target.closest(".item"); if (b) jump(cards()[b.dataset.c]); };
     document.addEventListener("keydown", e => {
+      if (e.key === "Escape") openList(false);
       if (e.target.id === "find" || e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === " ") { e.preventDefault(); flip(); }
       else if (e.key === "ArrowRight") go(1);
