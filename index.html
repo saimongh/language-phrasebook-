@@ -136,7 +136,7 @@
   function speak(text) {
     if (!window.speechSynthesis) return;
     speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
+    const u = new SpeechSynthesisUtterance(text.replace(/\bpf+\b…?\s*/gi, ""));
     u.lang = "fr-FR"; u.rate = .95;
     const v = bestVoice();
     if (v) u.voice = v;
