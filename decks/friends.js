@@ -27,5 +27,9 @@
   { topic: "talking", en: "I'm kidding", fr: "Je rigole", say: "zhuh ree-gol" },
   { topic: "talking", en: "I don't know", fr: "Je sais pas", say: "zhuh say pah", note: "Said fast, it sounds like \"shay pah\"." },
   { topic: "talking", en: "I'm down", fr: "Ça me dit bien", say: "sah muh dee byan" },
+  { topic: "talking", en: "You're leaving?", fr: "Tu pars ?", say: "tew par", more: [
+    { fr: "Tu t'en vas ?", say: "tew tahn vah", en: "You're taking off?" },
+    { fr: "Tu pars déjà ?", say: "tew par day-zhah", en: "You're leaving already?" },
+  ] },
   { topic: "talking", en: "See you later", fr: "À plus !", say: "ah plewss", note: "Say the s. In texts: a+" },
 ]};
