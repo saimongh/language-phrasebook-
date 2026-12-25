@@ -124,12 +124,21 @@
   const cards = () => decks[di].cards;
   const pile = () => order.filter(c => (topic === "All" || c.topic === topic) && known.has(c.fr) === reviewing);
 
+  function bestVoice() {
+    const score = v => {
+      const n = v.name + " " + v.voiceURI;
+      if (/eloquence|eddy|flo\b|grand|jacques|reed|rocko|sandy|shelley/i.test(n)) return -1;
+      return /premium|natural/i.test(n) ? 4 : /enhanced|siri/i.test(n) ? 3 : /google/i.test(n) ? 2 : /audrey|aur[ée]lie|marie|thomas/i.test(n) ? 1 : 0;
+    };
+    return speechSynthesis.getVoices().filter(v => /^fr[-_]FR/i.test(v.lang)).sort((a, b) => score(b) - score(a))[0];
+  }
+
   function speak(text) {
     if (!window.speechSynthesis) return;
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = "fr-FR"; u.rate = .85;
-    const v = speechSynthesis.getVoices().find(v => /^fr[-_]FR/i.test(v.lang));
+    u.lang = "fr-FR"; u.rate = .95;
+    const v = bestVoice();
     if (v) u.voice = v;
     speechSynthesis.speak(u);
   }
