@@ -7,6 +7,7 @@
   { topic: "smoke", en: "tellement (telling the story later)", fr: "J'arrivais pas à allumer ma clope tellement ça soufflait", say: "zhah-ree-vay pah ah ah-lew-may mah klop tel-mahn sah soo-flay", note: "<b>I couldn't light my cigarette, it was so windy</b>" },
   { topic: "smoke", en: "de ouf", fr: "Ça souffle de ouf", say: "sah soofl duh oof", note: "<b>It's crazy windy</b>" },
   { topic: "talking", en: "What's new?", fr: "Quoi de neuf ?", say: "kwah duh nuhf" },
+  { topic: "talking", en: "What's up? / Chilling", fr: "Ça dit quoi ?", say: "sah dee kwah", note: "<b>What's up?</b>", more: [{ fr: "Tranquille", say: "trahn-keel", en: "Chilling, all good" }] },
   { topic: "talking", en: "What are you doing?", fr: "Tu fais quoi ?", say: "tew feh kwah" },
   { topic: "talking", en: "Wait, what?", fr: "Attends, quoi ?", say: "ah-tahn, kwah" },
   { topic: "talking", en: "No way!", fr: "C'est pas vrai !", say: "say pah vray" },
