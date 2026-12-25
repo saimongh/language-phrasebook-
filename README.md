@@ -96,8 +96,6 @@ It's plain HTML, CSS and JavaScript, with nothing to install and no account. Dec
 
 Progress is tied to the French phrase itself, not the category, so I can move a card to another category without losing it.
 
-I built it with Claude. I brought the idea, the categories, the card format and the phrases I'd been studying. Claude wrote the code, along with some starter cards to fill things out.
-
 ## Adding a card
 
 A phrase card:
