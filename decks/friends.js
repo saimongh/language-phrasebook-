@@ -27,9 +27,26 @@
   { topic: "talking", en: "I'm kidding", fr: "Je rigole", say: "zhuh ree-gol" },
   { topic: "talking", en: "I don't know", fr: "Je sais pas", say: "zhuh say pah", note: "Said fast, it sounds like \"shay pah\"." },
   { topic: "talking", en: "I'm down", fr: "Ça me dit bien", say: "sah muh dee byan" },
+  { topic: "talking", en: "I don't feel like it", fr: "J'ai pas envie", say: "zhay pah ahn-vee", more: [
+    { fr: "Ça me dit rien", say: "sah muh dee ryan", en: "I'm not feeling it" },
+    { fr: "J'ai la flemme", say: "zhay lah flem", en: "I can't be bothered" },
+  ] },
   { topic: "talking", en: "You're leaving?", fr: "Tu pars ?", say: "tew par", more: [
     { fr: "Tu t'en vas ?", say: "tew tahn vah", en: "You're taking off?" },
     { fr: "Tu pars déjà ?", say: "tew par day-zhah", en: "You're leaving already?" },
   ] },
   { topic: "talking", en: "See you later", fr: "À plus !", say: "ah plewss", note: "Say the s. In texts: a+" },
+  { topic: "mood", en: "Why are you laughing?", fr: "Pourquoi tu rigoles ?", say: "poor-kwah tew ree-gol", more: [
+    { fr: "Pourquoi tu ris ?", say: "poor-kwah tew ree", en: "Why are you laughing? (more neutral)" },
+  ] },
+  { topic: "mood", en: "Are you mad?", fr: "T'es fâché ?", say: "tay fah-shay", more: [
+    { fr: "T'es fâché contre moi ?", say: "tay fah-shay kohntr mwah", en: "Are you mad at me?" },
+    { fr: "T'es énervé ?", say: "tay ay-nair-vay", en: "Are you annoyed?" },
+  ] },
+  { topic: "mood", en: "It's not funny", fr: "C'est pas drôle", say: "say pah drohl", more: [
+    { fr: "Ça me fait pas rire", say: "sah muh feh pah reer", en: "That doesn't make me laugh" },
+  ] },
+  { topic: "mood", en: "Ain't shit funny here", fr: "Y a rien de drôle, putain", say: "yah ryan-ddrohl, pew-tan", note: "The \"de\" is soft and barely pronounced. It blends into the d of drôle, like \"rien d'drôle\".", more: [
+    { fr: "Y a rien de drôle", say: "yah ryan-ddrohl", en: "There's nothing funny (no swearing)" },
+  ] },
 ]};
