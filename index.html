@@ -140,7 +140,7 @@
 <script>
 /* Cards live in decks/. Only edit this file to add a new category to ORDER. */
 (() => {
-  const ORDER = ["niche", "morning", "school", "friends", "work", "night", "commute", "myday"];
+  const ORDER = ["niche", "morning", "school", "friends", "work", "night", "commute", "myday", "words"];
   const $ = id => document.getElementById(id);
   const read = (k, d) => { try { return JSON.parse(localStorage.getItem("french:" + k)) ?? d; } catch { return d; } };
   const write = (k, v) => { try { localStorage.setItem("french:" + k, JSON.stringify(v)); } catch {} };
